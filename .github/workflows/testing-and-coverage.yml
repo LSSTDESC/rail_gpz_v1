@@ -14,28 +14,6 @@ jobs:
       matrix:
         python-version: ['3.12', '3.13', '3.14']
     steps:
-<<<<<<< before updating
-    - uses: actions/checkout@v3
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v4
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        python -m pip install --upgrade pip
-        pip install setuptools
-        pip install .
-        pip install .[dev]
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-    - name: Run unit tests with pytest
-      run: |
-        python -m pytest tests --cov=gpz --cov-report=xml
-    - name: Upload coverage report to codecov
-      uses: codecov/codecov-action@v4
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-=======
       - uses: actions/checkout@v3
         with:
           fetch-tags: true
@@ -55,4 +33,3 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
->>>>>>> after updating
